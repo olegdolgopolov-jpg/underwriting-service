@@ -1,0 +1,43 @@
+# https://editorconfig.org
+root = true
+
+[*]
+indent_style = space
+indent_size = 2
+max_line_length = 120
+
+end_of_line = lf
+charset = utf-8
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.{java,kt,kts,scala,rs,kt.spec,kts.spec}]
+indent_size = 4
+
+[*.{kt,kts}]
+#disabled_rules = import-ordering
+ij_kotlin_imports_layout = *, ^
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+ij_kotlin_name_count_to_use_star_import = 999
+ij_kotlin_name_count_to_use_star_import_for_members = 999
+ij_kotlin_packages_to_use_import_on_demand = *
+ij_kotlin_import_nested_classes = true
+ij_kotlin_keep_line_breaks = true
+ij_kotlin_keep_indents_on_empty_lines = false
+ij_kotlin_keep_blank_lines_in_code = unset
+ij_kotlin_keep_blank_lines_in_declarations = unset
+ij_kotlin_keep_blank_lines_before_right_brace = unset
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.xml]
+max_line_length = 999
+indent_size = 4
+
+# According to https://kotlinlang.org/docs/reference/coding-conventions.html#names-for-test-methods it is acceptable to
+# write method names in natural language. When using natural language, the description tends to be longer. Allow lines
+# containing an identifier between backticks to be longer than the maximum line length. (Since 0.41.0)
+[**/test/**.kt]
+ktlint_ignore_back_ticked_identifier = true
