@@ -1,0 +1,38 @@
+name: Check Age of PRs/CronJob
+
+on:
+  schedule:
+    - cron: "0 */4 * * *" # Runs every 4 hours
+
+jobs:
+  check-prs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Clone PR Age Checker Repo
+        uses: actions/checkout@v6
+        with:
+          repository: 'huspy/pull-requests-age-checker'
+          token: ${{ secrets.HUSPY_PRIVATE_REPO_ACCESS }}
+          path: './.github/pull-requests-age-checker'
+          ref: 'main'
+
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          cd ./.github/pull-requests-age-checker
+          npm install
+
+      - name: Run PR Age checker
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: node ./.github/pull-requests-age-checker/index.js
