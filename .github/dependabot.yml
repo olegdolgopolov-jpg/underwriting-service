@@ -1,0 +1,37 @@
+version: 2
+
+registries:
+  commons:
+    type: maven-repository
+    url: https://maven.pkg.github.com/huspy/commons
+    username: ${{ github.actor }}
+    password: ${{ secrets.TOKEN_GITHUB }}
+
+  huspy-event-bus-sdks:
+    type: maven-repository
+    url: https://maven.pkg.github.com/huspy/huspy-event-bus-sdks
+    username: ${{ github.actor }}
+    password: ${{ secrets.TOKEN_GITHUB }}
+
+  huspy-events-catalogue:
+    type: maven-repository
+    url: https://maven.pkg.github.com/huspy/huspy-events-catalogue
+    username: ${{ github.actor }}
+    password: ${{ secrets.TOKEN_GITHUB }}
+
+updates:
+  # Update Github actions in workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "daily"
+
+  # Maintain dependencies for gradle
+  - package-ecosystem: "gradle"
+    directory: "/"
+    registries:
+      - commons
+      - huspy-event-bus-sdks
+      - huspy-events-catalogue
+    schedule:
+      interval: "daily"
