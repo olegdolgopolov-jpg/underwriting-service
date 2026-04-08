@@ -1,0 +1,27 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  show-actuator: true
+  swagger-ui:
+    path: /
+    enabled: ${ENABLE_API_DOCS:false}
+
+web:
+  pagination:
+    max-page-size: ${MAX_PAGE_SIZE:100}
+
+management:
+  endpoints:
+    enabled-by-default: true
+    web:
+      base-path: /
+      exposure:
+        include: health
+  endpoint:
+    info:
+      enabled: true
+    health:
+      enabled: true
+    metrics:
+      enabled: true

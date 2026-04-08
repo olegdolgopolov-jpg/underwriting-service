@@ -1,0 +1,34 @@
+spring:
+  main:
+    banner-mode: "off"
+  application:
+    name: template-service
+    environment: ${ENVIRONMENT:local}
+  profiles:
+    active: ${ENVIRONMENT:local}
+  config:
+    import:
+      - optional:file:../.env.properties
+      - classpath:application-core.yml
+      - classpath:application-jpa.yml
+      - classpath:application-web.yml
+  devtools:
+    livereload:
+      enabled: false
+    restart:
+      enabled: false
+
+management:
+  statsd:
+    metrics:
+      export:
+        enabled: ${STATSD_METRICS_ENABLED:true}
+        flavor: datadog
+        host: /var/run/datadog/dsd.socket
+        port: 0
+        protocol: uds_datagram
+
+logging:
+  level:
+    org.apache.kafka: ${EVENTBUS_KAFKA_LOG_LEVEL:WARN}
+    io.confluent.kafka: ${EVENTBUS_KAFKA_LOG_LEVEL:WARN}

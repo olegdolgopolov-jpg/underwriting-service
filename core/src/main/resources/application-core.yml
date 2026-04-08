@@ -1,0 +1,4 @@
+logging:
+  level:
+    org.hibernate.validator: WARN
+    org.jboss.logging: WARN
