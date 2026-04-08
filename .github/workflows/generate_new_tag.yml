@@ -1,0 +1,43 @@
+name: Release And Trigger Production Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      choice:
+        type: choice
+        description: Make a choice - type of change?
+        required: true
+        options:
+          - patch
+          - minor
+          - major
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: 'Generate a Tag: "${{ github.event.inputs.choice }}"'
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: '0'
+
+      - name: Retrieve Branch Name
+        id: branch-name
+        uses: tj-actions/branch-names@v8
+
+      - uses: actions-ecosystem/action-regex-match@v2
+        id: regex-match
+        with:
+          text: ${{ steps.branch-name.outputs.current_branch }}
+          regex: 'main'
+          flags: gm
+
+      - name: Bump version and push tag
+        if: ${{ steps.regex-match.outputs.match != '' }}
+        uses: anothrNick/github-tag-action@1.73.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WITH_V: true
+          DEFAULT_BUMP: ${{ github.event.inputs.choice }}
+          PRERELEASE_SUFFIX: ''
+          RELEASE_BRANCHES: 'feature.*'

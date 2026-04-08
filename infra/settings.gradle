@@ -1,0 +1,9 @@
+rootProject.name = "infra"
+
+// Dynamically include all infra modules
+file(".").listFiles().forEach { file ->
+  if (file.isDirectory() && file.name.startsWith(".") == false) {
+    include(file.name)
+  }
+}
+

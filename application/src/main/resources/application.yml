@@ -1,0 +1,20 @@
+spring:
+  main:
+    banner-mode: "off"
+  application:
+    name: template-service
+  config:
+    import:
+      - classpath:application-core.yml
+      - classpath:application-jpa.yml
+      - classpath:application-web.yml
+  devtools:
+    livereload:
+      enabled: false
+    restart:
+      enabled: false
+
+logging:
+  level:
+    org.apache.kafka: ${EVENTBUS_KAFKA_LOG_LEVEL:WARN}
+    io.confluent.kafka: ${EVENTBUS_KAFKA_LOG_LEVEL:WARN}
