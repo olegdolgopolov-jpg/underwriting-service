@@ -1,0 +1,146 @@
+# libs.versions.toml
+
+[versions]
+kotlin = "2.3.20"
+datafaker = "2.4.4"
+logstash = "9.0"
+springBoot = "4.0.3"
+springCloud = "2025.1.1"
+mockk = "1.14.9"
+archunit = "1.4.1"
+springMockk = "5.0.1"
+springDoc = "2.8.13"
+swaggerAnnotations = "2.2.36"
+testContainers = "2.0.3"
+simpleOpenAi = "3.22.1"
+slackApiClient = "1.45.3"
+javaxValidation = "2.0.1.Final"
+logcaptor = "2.12.0"
+dbScheduler = "16.7.1"
+logbook = "3.12.3"
+kafkaSchemaRegistryClient = "8.2.0"
+kafkaPlatform = "8.2.0"
+avro = "1.12.0"
+huspyAvroModels = "java-avro-0.1.375"
+huspyEventbusSdk = "0.1.93"
+huspyCommons = "0.1.27"
+huspyConfigServiceSdk = "0.2.0"
+junitJupiter = "6.0.3"
+ktlint = "1.5.0"
+ktlintPlugin = "14.2.0"
+jibPlugin = "3.5.3"
+sonarqubePlugin = "6.3.1.5724"
+openapiGeneratorPlugin = "7.14.0"
+dependencyUpdatesPlugin = "0.52.0"
+dependencyAnalysisPlugin = "3.5.1"
+awaitility = "4.3.0"
+feignForm = "3.8.0"
+awsSdk = "2.30.11"
+springCloudAws = "3.2.1"
+javers = "7.9.0"
+javaJwt = "4.4.0"
+snakeyaml = "2.3"
+jakartaAnnotation = "2.1.1"
+assertj = "3.27.3"
+
+[libraries]
+# BOMs
+springBootBom = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "springBoot" }
+springBootConfigurationProcessor = { group = "org.springframework.boot", name = "spring-boot-configuration-processor", version.ref = "springBoot" }
+springBootDevtools = { group = "org.springframework.boot", name = "spring-boot-devtools", version.ref = "springBoot" }
+springBootStarterActuator = { group = "org.springframework.boot", name = "spring-boot-starter-actuator" }
+springBootStarterDataJpa = { group = "org.springframework.boot", name = "spring-boot-starter-data-jpa" }
+springBootStarterFlyway = { group = "org.springframework.boot", name = "spring-boot-starter-flyway" }
+springBootStarterJetty = { group = "org.springframework.boot", name = "spring-boot-starter-jetty" }
+springBootStarterJson = { group = "org.springframework.boot", name = "spring-boot-starter-json" }
+springBootStarterValidation = { group = "org.springframework.boot", name = "spring-boot-starter-validation" }
+springBootStarterTest = { group = "org.springframework.boot", name = "spring-boot-starter-test" }
+springBootStarterWeb = { group = "org.springframework.boot", name = "spring-boot-starter-web" }
+springBootStarterWebMvcTest = { group = "org.springframework.boot", name = "spring-boot-starter-webmvc-test" }
+springBootTest = { group = "org.springframework.boot", name = "spring-boot-test" }
+springBootStarterLogging = { group = "org.springframework.boot", name = "spring-boot-starter-logging" }
+springBootTestContainers = { group = "org.springframework.boot", name = "spring-boot-testcontainers" }
+springCloudBom = { module = "org.springframework.cloud:spring-cloud-dependencies", version.ref = "springCloud" }
+
+assertj = { group = "org.assertj", name = "assertj-core", version.ref = "assertj" }
+micrometerRegistryStatsd = { module = "io.micrometer:micrometer-registry-statsd" }
+micrometerHibernate = { module = "org.hibernate.orm:hibernate-micrometer" }
+springBootOauth2ResourceServer = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server" }
+springBootJdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc" }
+springBootJetty = { module = "org.springframework.boot:spring-boot-starter-jetty" }
+springCloudOpenfeign = { module = "org.springframework.cloud:spring-cloud-starter-openfeign" }
+feignOkhttp = { module = "io.github.openfeign:feign-okhttp" }
+springCloudStarter = { module = "org.springframework.cloud:spring-cloud-starter" }
+springAop = { module = "org.springframework.boot:spring-boot-starter-aop" }
+springSecurityTest = { module = "org.springframework.security:spring-security-test" }
+springBeans = { module = "org.springframework:spring-beans" }
+springContext = { module = "org.springframework:spring-context" }
+springDataCommons = { module = "org.springframework.data:spring-data-commons" }
+springRetry = { module = "org.springframework.retry:spring-retry" }
+springTx = { module = "org.springframework:spring-tx" }
+jacksonModuleKotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
+flywayPostgresql = { module = "org.flywaydb:flyway-database-postgresql" }
+postgresql = { module = "org.postgresql:postgresql" }
+micrometerCore = { module = "io.micrometer:micrometer-core" }
+
+# Versions set manually
+springdoc = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springDoc" }
+swaggerAnnotations = { module = "io.swagger.core.v3:swagger-annotations", version.ref = "swaggerAnnotations" }
+javaxValidation = { module = "javax.validation:validation-api", version.ref = "javaxValidation" }
+testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testContainers" }
+testcontainersPostgresql = { module = "org.testcontainers:testcontainers-postgresql", version.ref = "testContainers" }
+testcontainersJunitJupiter = { module = "org.testcontainers:junit-jupiter", version.ref = "testContainers" }
+testcontainersKafka = { module = "org.testcontainers:kafka", version.ref = "testContainers" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
+springMockk = { module = "com.ninja-squad:springmockk", version.ref = "springMockk" }
+kafkaSchemaRegistryClient = { module = "io.confluent:kafka-schema-registry-client", version.ref = "kafkaSchemaRegistryClient" }
+kafkaAvroSerializer = { module = "io.confluent:kafka-avro-serializer", version.ref = "kafkaPlatform" }
+huspyCommons = { module = "com.huspy.commons:huspy-commons", version.ref = "huspyCommons" }
+huspyEventbusCore = { module = "com.huspy.eventbus:huspy-eventbus-core", version.ref = "huspyEventbusSdk" }
+huspyEventbusKafka = { module = "com.huspy.eventbus:huspy-eventbus-kafka", version.ref = "huspyEventbusSdk" }
+huspyEventbusSpring = { module = "com.huspy.eventbus:huspy-eventbus-spring", version.ref = "huspyEventbusSdk" }
+huspyEventbusOutbox = { module = "com.huspy.eventbus:huspy-eventbus-outbox", version.ref = "huspyEventbusSdk" }
+huspyConfigServiceSdk = { module = "com.huspy.configuration:sdk", version.ref = "huspyConfigServiceSdk" }
+huspyAvroModels = { module = "com.huspy.realestate.avro:java-avro-model", version.ref = "huspyAvroModels" }
+archunit = { module = "com.tngtech.archunit:archunit", version.ref = "archunit" }
+datafaker = { module = "net.datafaker:datafaker", version.ref = "datafaker" }
+simpleOpenai = { module = "io.github.sashirestela:simple-openai", version.ref = "simpleOpenAi" }
+slackApiClient = { module = "com.slack.api:slack-api-client", version.ref = "slackApiClient" }
+logstashEncoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash" }
+avro = { module = "org.apache.avro:avro", version.ref = "avro" }
+junitPlatformLauncher = { module = "org.junit.platform:junit-platform-launcher", version.ref = "junitJupiter" }
+junitJupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junitJupiter" }
+logcaptor = { module = "io.github.hakky54:logcaptor", version.ref = "logcaptor" }
+dbScheduler = { module = "com.github.kagkarlsson:db-scheduler", version.ref = "dbScheduler" }
+logbookSpringBootStarter = { module = "org.zalando:logbook-spring-boot-starter", version.ref = "logbook" }
+logbookJson = { module = "org.zalando:logbook-json", version.ref = "logbook" }
+awaitility = { module = "org.awaitility:awaitility", version.ref = "awaitility" }
+feignForm = { module = "io.github.openfeign.form:feign-form", version.ref = "feignForm" }
+awsSts = { module = "software.amazon.awssdk:sts", version.ref = "awsSdk" }
+springCloudAwsS3 = { module = "io.awspring.cloud:spring-cloud-aws-starter-s3", version.ref = "springCloudAws" }
+javersCore = { module = "org.javers:javers-core", version.ref = "javers" }
+javersSpringBoot = { module = "org.javers:javers-spring-boot-starter-sql", version.ref = "javers" }
+javaJwt = { module = 'com.auth0:java-jwt', version.ref = "javaJwt" }
+snakeyaml = { module = "org.yaml:snakeyaml", version.ref = "snakeyaml" }
+jakartaAnnotationApi = { module = "jakarta.annotation:jakarta.annotation-api", version.ref = "jakartaAnnotation" }
+
+[plugins]
+# Versions inferred
+kotlinJpa = { id = "org.jetbrains.kotlin.plugin.jpa" }
+kotlinAllopen = { id = "org.jetbrains.kotlin.plugin.allopen" }
+kotlinKapt = { id = "org.jetbrains.kotlin.kapt" }
+jacoco = { id = "jacoco" }
+testFixtures = { id = "java-test-fixtures" }
+
+#Versions set manually
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlinNoarg = { id = "org.jetbrains.kotlin.plugin.noarg", version.ref = "kotlin" }
+kotlinSpring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+springBoot = { id = "org.springframework.boot", version.ref = "springBoot" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
+jib = { id = "com.google.cloud.tools.jib", version.ref = "jibPlugin" }
+sonarqube = { id = "org.sonarqube", version.ref = "sonarqubePlugin" }
+openapiGenerator = { id = "org.openapi.generator", version.ref = "openapiGeneratorPlugin" }
+dependencyUpdates = { id = "com.github.ben-manes.versions", version.ref = "dependencyUpdatesPlugin" }
+dependencyAnalysis = { id = "com.autonomousapps.dependency-analysis", version.ref = "dependencyAnalysisPlugin" }
