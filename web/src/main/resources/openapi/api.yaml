@@ -1,0 +1,306 @@
+openapi: 3.0.4
+info:
+  title: Huspy Template Service - OpenAPI 3.0
+  version: "1.0.0"
+  description: |-
+    This spec is a showcase spec for the Huspy service template. It defines endpoints to add and query agents, as well as update some of their attributes.
+    The `agents` endpoint showcases the standard approach for paginated results.
+servers:
+  - url: https://template.huspy.io/api
+tags:
+  - name: Agents
+    description: Everything about agents
+paths:
+  /agents:
+    post:
+      operationId: createAgent
+      tags:
+        - Agents
+      summary: Create an agent
+      description: Returns the unique identifier for the agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAgentRequest'
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentCreatedResponse'
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    get:
+      operationId: searchAgents
+      tags:
+        - Agents
+      summary: Search agents by filter
+      description: Searches for agents by identifiers or statuses
+      parameters:
+        - in: query
+          name: statuses
+          required: false
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/AgentStatus'
+        - in: query
+          name: ids
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+              format: uuid
+        - in: query
+          name: page
+          required: false
+          schema:
+            type: integer
+            format: int32
+        - in: query
+          name: size
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentResponsePage'
+
+  /agents/{agent-id}:
+    parameters:
+      - $ref: '#/components/parameters/agent_id'
+    get:
+      tags:
+        - Agents
+      operationId: getAgentById
+      summary: Get an agent by his unique identifier
+      description: Returns all the properties of an agent
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentResponse'
+        '400':
+          description: Invalid ID supplied
+
+  /agents/{agent-id}/contact-info:
+    parameters:
+      - $ref: '#/components/parameters/agent_id'
+    post:
+      tags:
+        - Agents
+      operationId: updateAgentContactInfo
+      summary: Update agent contact details
+      description: Update the contact details of an agent, such as his phone, mail, etc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAgentContactInfoRequest'
+      responses:
+        '200':
+          description: successful operation
+          content: { }
+
+  /agents/{agent-id}/reactivate:
+    parameters:
+      - $ref: '#/components/parameters/agent_id'
+    post:
+      operationId: activateAgent
+      summary: Activate an agent
+      description: Sets the agent status to active. Has no effect if the agent is already active.
+      tags:
+        - Agents
+      responses:
+        '200':
+          description: successful operation
+          content: {}
+
+  /agents/{agent-id}/deactivate:
+    parameters:
+      - $ref: '#/components/parameters/agent_id'
+    post:
+      operationId: deactivateAgent
+      summary: Activate an agent
+      description: Sets the agent status to inactive. Has no effect if the agent is already inactive.
+      tags:
+        - Agents
+      responses:
+        '200':
+          description: successful operation
+          content: {}
+
+components:
+  parameters:
+    agent_id:
+      name: agent-id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+      required:
+        - code
+        - message
+
+    CreateAgentRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          x-field-extra-annotation: "@get:jakarta.validation.constraints.NotBlank"
+          example: John Snow
+        phone:
+          type: string
+          x-field-extra-annotation: "@get:jakarta.validation.constraints.NotBlank"
+          example: 000-000-000
+        email:
+          type: string
+          format: email
+          example: john.snow@agents.com
+      required:
+        - name
+        - phone
+        - email
+
+    UpdateAgentContactInfoRequest:
+      type: object
+      properties:
+        phone:
+          type: string
+          x-field-extra-annotation: "@get:jakarta.validation.constraints.NotBlank"
+        email:
+          type: string
+          format: email
+      required:
+        - phone
+        - email
+
+    AgentSearchRequest:
+      type: object
+      properties:
+        agentIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+        statuses:
+          type: array
+          items:
+            $ref: '#/components/schemas/AgentStatus'
+
+    AgentCreatedResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+      required:
+        - id
+
+    AgentResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          example: John Snow
+        phone:
+          type: string
+          example: 000-000-000-000
+        email:
+          type: string
+          example: john.snow@agents.com
+        status:
+          $ref: '#/components/schemas/AgentStatus'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - phone
+        - email
+        - status
+        - createdAt
+
+    AgentStatus:
+      type: string
+      enum:
+        - ACTIVE
+        - INACTIVE
+
+
+    AgentResponsePage:
+      type: object
+      properties:
+        metadata:
+          $ref: '#/components/schemas/PageMetadata'
+        elements:
+          type: array
+          items:
+            $ref: "#/components/schemas/AgentResponse"
+      required:
+        - metadata
+        - elements
+
+    PageMetadata:
+      type: object
+      properties:
+        currentPage:
+          description: The page number
+          type: integer
+          format: int32
+        currentPageSize:
+          type: integer
+          format: int32
+        totalPages:
+          description: The total number of pages
+          type: integer
+          format: int32
+        totalElements:
+          description: The total number of elements
+          type: integer
+          format: int64
+        hasNext:
+          type: boolean
+        hasPrevious:
+          type: boolean
+      required:
+        - currentPage
+        - currentPageSize
+        - totalPages
+        - totalElements
+        - hasNext
+        - hasPrevious
