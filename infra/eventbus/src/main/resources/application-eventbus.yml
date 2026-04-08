@@ -1,0 +1,34 @@
+eventbus:
+  enabled: ${EVENTBUS_ENABLED:false}
+  application-id: ${spring.application.name}
+  environment: ${EVENTBUS_ENVIRONMENT:LOCAL}
+  brokers: ${KAFKA_BROKERS:PLAINTEXT://kafka:29092}
+  schema-registry-url: ${KAFKA_SCHEMA_REGISTRY:}
+
+kafka:
+  retries: ${KAFKA_RETRIES:0}
+  linger:
+    ms: ${KAFKA_LINGER_MS:0}
+  batch:
+    size: ${KAFKA_BATCH_SIZE:16384}
+  polling:
+    rate: ${KAFKA_POLLING_RATE:100}
+  buffer:
+    memory: ${KAFKA_BUFFER_MEMORY:33554432}
+  schema:
+    cache:
+      capacity: ${KAFKA_SCHEMA_CACHE_CAPACITY:10}
+  security:
+    protocol: ${KAFKA_SECURITY_PROTOCOL:SASL_PLAINTEXT}
+    sasl:
+      mechanism: ${KAFKA_SASL_MECHANISM:PLAIN}
+      username: ${KAFKA_SASL_USERNAME:}
+      password: ${KAFKA_SASL_PASSWORD:}
+  consumer:
+    max-poll-records: 10
+  producer:
+    value:
+      serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
+  listener:
+    type: single
+    concurrency: 1

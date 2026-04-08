@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: ${JDBC_URL:jdbc:postgresql://localhost:5432/template?currentSchema=public}
+    driver-class-name: org.postgresql.Driver
+    username: ${JDBC_USER:root}
+    password: ${JDBC_PASSWORD:password}
+  hikari:
+    maximum-pool-size: 20
+    minimum-idle: 5
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+    properties:
+      hibernate:
+        order_by:
+          default_null_ordering: last
+
+flyway:
+  schemas: flyway

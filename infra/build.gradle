@@ -1,0 +1,7 @@
+group = "com.huspy.template.infra"
+
+dependencies {
+  implementation(projects.infra.jpa)
+  implementation(projects.infra.clock)
+  implementation(projects.infra.eventbus)
+}

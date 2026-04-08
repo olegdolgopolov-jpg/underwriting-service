@@ -1,0 +1,60 @@
+# Ref: https://docs.spring.io/spring-boot/appendix/application-properties/index.html
+debug: ${DEBUG:false}
+
+spring:
+  main:
+    banner-mode: "off"
+  application:
+    name: template-service
+    environment: ${ENVIRONMENT:local}
+  profiles:
+    active: ${ENVIRONMENT:local}
+  config:
+    import:
+      - optional:file:../.env.properties
+      - classpath:application-core.yml
+      - classpath:application-jpa.yml
+      - classpath:application-eventbus.yml
+      - classpath:application-web.yml
+  # Ref: https://docs.spring.io/spring-boot/reference/using/devtools.html
+  devtools:
+    livereload:
+      enabled: false
+    restart:
+      enabled: false
+
+management:
+  endpoints:
+    access:
+      default: read_only
+    web:
+      base-path: /
+      exposure:
+        include: health
+  endpoint:
+    health:
+      access: read_only
+      probes:
+        enabled: true
+    # Ref: The following block although enabled a metrics collection, but it doesn't send them to Datadog
+    # To ensure that is done, please check the following link:
+    # https://docs.spring.io/spring-boot/reference/actuator/metrics.html#actuator.metrics.export.datadog
+    metrics:
+      access: unrestricted
+  statsd:
+    metrics:
+      export:
+        enabled: ${STATSD_METRICS_ENABLED:false}
+        flavor: datadog
+        host: /var/run/datadog/dsd.socket
+        port: 0
+        protocol: uds_datagram
+  metrics:
+    tags:
+      service: ${spring.application.name}
+      env: ${spring.application.environment}
+
+# Ref: https://docs.spring.io/spring-boot/reference/features/logging.html
+logging:
+  level:
+    root: ${LOG_LEVEL:INFO}

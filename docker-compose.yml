@@ -1,0 +1,91 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - GITHUB_USERNAME=${GITHUB_USERNAME}
+        - GITHUB_TOKEN=${GITHUB_TOKEN}
+    restart: on-failure
+    ports:
+      - ${DOCKER_API_PORT:-8080}:${SERVER_PORT:-8080}
+    volumes:
+      - .:/usr/src/app
+    command: >
+      sh -c "
+        trap 'kill $BUILD_PID' SIGINT SIGTERM;
+        ./gradlew build --continuous --no-daemon &
+        BUILD_PID=$!;
+        sleep 180 && ./gradlew bootRun --no-daemon
+      "
+    stdin_open: true
+    tty: true
+    environment:
+      - GITHUB_USERNAME=${GITHUB_USERNAME}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+    depends_on:
+      - postgres
+      - kafka
+
+  postgres:
+    image: postgres:18-alpine
+    restart: on-failure
+    ports:
+      - ${DOCKER_POSTGRES_DB_PORT:-5432}:5432
+    volumes:
+      - postgres:/var/lib/postgresql/data:Z
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_DB=${DOCKER_POSTGRES_DB_NAME:-template}
+      - POSTGRES_USER=${DOCKER_POSTGRES_DB_USER:-root}
+      - POSTGRES_PASSWORD=${DOCKER_POSTGRES_DB_PASSWORD:-password}
+
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    ports:
+      - ${DOCKER_KAFKA_PORT:-9092}:29092
+    environment:
+      # KRaft (Zookeeper-less) Configuration
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: "controller,broker"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:29093"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_LISTENERS: "PLAINTEXT://:29092,CONTROLLER://:29093,PLAINTEXT_HOST://:${DOCKER_KAFKA_PORT:-9092}"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT"
+      KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:${DOCKER_KAFKA_PORT:-9092}"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      # Disable Zookeeper
+      KAFKA_ZOOKEEPER_CONNECT: ""
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      # Logging
+      KAFKA_LOG_DIRS: "/var/lib/kafka/data"
+      # Format storage for KRaft
+      KAFKA_NUM_PARTITIONS: 1
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      # Required for KRaft
+      KAFKA_LISTENER_NAME_CONTROLLER_PLAINTEXT_SECURITY_PROTOCOL: "PLAINTEXT"
+      # Disable unnecessary features for local development
+      KAFKA_OFFSETS_TOPIC_NUM_PARTITIONS: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # Set log retention to 1 day for local development
+      KAFKA_LOG_RETENTION_HOURS: 24
+    volumes:
+      - kafka:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:29092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+volumes:
+
+  postgres:
+    driver: local
+
+  kafka:
+    driver: local

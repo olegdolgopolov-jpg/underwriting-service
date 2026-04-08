@@ -1,0 +1,13 @@
+name: Pull Request Stats
+
+on: pull_request
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run pull request stats
+        uses: flowwer-dev/pull-request-stats@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          publish-as: DESCRIPTION
