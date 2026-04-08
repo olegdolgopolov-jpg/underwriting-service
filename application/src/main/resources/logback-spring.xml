@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ref: https://github.com/logfellow/logstash-logback-encoder -->
+<configuration>
+
+    <springProperty scope="context" name="service" source="spring.application.name" />
+    <springProperty scope="context" name="environment" source="spring.application.environment" />
+    <springProperty name="LOG_LEVEL" source="LOG_LEVEL" defaultValue="INFO"/>
+    <springProperty name="LOG_FORMAT" source="LOG_FORMAT" defaultValue="SIMPLE"/>
+
+    <appender name="SIMPLE" class="ch.qos.logback.core.ConsoleAppender">
+        <withJansi>false</withJansi>
+        <encoder>
+            <pattern>
+                %cyan(%d{HH:mm:ss.SSS}) %gray([%thread]) %highlight(%-5level) %magenta(%logger{36}) %X{traceId:-} - %msg - %kvp{separator="=", prefix=" ", suffix=" "}%n
+            </pattern>
+        </encoder>
+    </appender>
+
+    <appender name="JSON" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+            <includeMdc>true</includeMdc>
+            <customFields>
+                {
+                "service":"${service}",
+                "env":"${environment}"
+                }
+            </customFields>
+            <fieldNames>
+                <timestamp>timestamp</timestamp>
+                <version>[ignore]</version>
+                <levelValue>[ignore]</levelValue>
+                <message>message</message>
+                <level>level</level>
+                <thread>thread</thread>
+                <logger>logger_name</logger>
+            </fieldNames>
+            <includeMarkers>true</includeMarkers>
+            <includeStackTrace>true</includeStackTrace>
+            <includeContext>true</includeContext>
+            <includeCallerData>true</includeCallerData>
+        </encoder>
+    </appender>
+
+    <root level="${LOG_LEVEL}">
+        <appender-ref ref="${LOG_FORMAT}"/>
+    </root>
+</configuration>

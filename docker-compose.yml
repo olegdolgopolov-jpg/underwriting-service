@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: template_postgresql
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: template
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - template_db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+volumes:
+  template_db_data:
+    driver: local

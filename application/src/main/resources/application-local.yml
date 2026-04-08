@@ -1,0 +1,17 @@
+spring:
+  # Enable dev tools for local development
+  devtools:
+    livereload:
+      enabled: true
+    restart:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    enabled: true
+
+management:
+  statsd:
+    metrics:
+      export:
+        enabled: false
