@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Clone PR Age Checker Repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: 'huspy/pull-requests-age-checker'
           token: ${{ secrets.HUSPY_PRIVATE_REPO_ACCESS }}
